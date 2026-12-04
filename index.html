@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chotu &amp; Sathi • 1st Anniversary Cinematic Experience 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink-50: #fff5f8;
+      --pink-100: #ffe4ee;
+      --pink-200: #ffc6dc;
+      --pink-300: #ff9ec4;
+      --pink-400: #ff6fa8;
+      --pink-500: #ec488a;
+      --rose-deep: #6b1839;
+      --rose-text: #4d192e;
+      --gold-soft: #e6b89c;
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 182, 213, 0.65);
+      --shadow-soft: 0 20px 50px rgba(236, 72, 138, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #fff5f8 0%, #ffe6f0 35%, #ffd6e8 70%, #ffeef5 100%);
+      color: var(--rose-text);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* ============== CINEMA LETTERBOX BARS ============== */
+    .letterbox-bar {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: 8vh;
+      background: linear-gradient(180deg, #1b0811, #2c0d1b);
+      z-index: 9998;
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+      pointer-events: none;
+    }
+    .letterbox-top { top: 0; transform: translateY(0); }
+    .letterbox-bottom { bottom: 0; transform: translateY(0); }
+    body.cinema-open .letterbox-top { transform: translateY(-100%); }
+    body.cinema-open .letterbox-bottom { transform: translateY(100%); }
+
+    /* ============== FALLING HEARTS & BUTTERFLIES LAYER ============== */
+    #particles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 50;
+    }
+
+    .falling-item {
+      position: fixed;
+      top: -60px;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: fallDown linear forwards;
+    }
+
+    .falling-inner {
+      display: inline-block;
+      animation: sway ease-in-out infinite alternate;
+    }
+
+    .butterfly-wing {
+      display: inline-block;
+      animation: flap 0.45s ease-in-out infinite alternate;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(-60px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.92;
+      }
+      90% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(110vh) rotate(220deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sway {
+      0% { transform: translateX(-22px) rotate(-12deg); }
+      100% { transform: translateX(22px) rotate(12deg); }
+    }
+
+    @keyframes flap {
+      0% { transform: scaleX(1) scaleY(1); }
+      100% { transform: scaleX(0.45) scaleY(1.08); }
+    }
+
+    /* ============== FLOATING MUSIC CONTROL ============== */
+    .music-pill {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10000;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--pink-200);
+      border-radius: 999px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(236, 72, 138, 0.18);
+      transition: all 0.3s ease;
+    }
+    .music-pill:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: #fff;
+    }
+    .music-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+    .music-bars span {
+      width: 3px;
+      background: var(--pink-500);
+      border-radius: 3px;
+      animation: eq 0.8s ease-in-out infinite alternate;
+    }
+    .music-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .music-bars span:nth-child(3) { animation-delay: 0.4s; }
+    .music-pill.muted .music-bars span {
+      animation: none;
+      height: 4px !important;
+      opacity: 0.4;
+    }
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* ============== STAGE 1: CINEMATIC LOCK SCREEN ============== */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 9vh 20px;
+      background: radial-gradient(circle at 50% 25%, #fff0f6 0%, #ffd9e8 50%, #f8bbd0 100%);
+      transition: opacity 1.1s ease, transform 1.1s ease, visibility 1.1s;
+    }
+
+    #lock-screen.hidden {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cinema-prelude {
+      text-align: center;
+      margin-bottom: 18px;
+      animation: cinemaFadeIn 1.4s ease forwards;
+    }
+
+    .cinema-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--pink-500);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cinema-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.15;
+    }
+
+    .cinema-sub {
+      font-size: 0.92rem;
+      color: #8c3a5b;
+      margin-top: 4px;
+    }
+
+    @keyframes cinemaFadeIn {
+      from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .passcode-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 25px 60px rgba(173, 46, 98, 0.18);
+      border-radius: 30px;
+      padding: 26px 28px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      animation: cinemaFadeIn 1.6s ease forwards;
+    }
+
+    .passcode-card.shake {
+      animation: shakeError 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes shakeError {
+      10%, 90% { transform: translateX(-4px); }
+      20%, 80% { transform: translateX(6px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
+    }
+
+    .lock-prompt {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--rose-deep);
+      margin-bottom: 14px;
+    }
+
+    .dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--pink-400);
+      background: rgba(255, 255, 255, 0.6);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dot.filled {
+      background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+      border-color: var(--pink-500);
+      transform: scale(1.25);
+      box-shadow: 0 0 12px rgba(236, 72, 138, 0.55);
+    }
+
+    .voice-toast {
+      min-height: 44px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--pink-500);
+      background: rgba(255, 232, 241, 0.85);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.35s ease;
+    }
+    .voice-toast.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .key-btn {
+      height: 54px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 190, 218, 0.7);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--rose-deep);
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(236, 72, 138, 0.08);
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .key-btn:hover {
+      background: #fff0f6;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(236, 72, 138, 0.18);
+    }
+
+    .key-btn:active {
+      transform: scale(0.92);
+      background: var(--pink-200);
+    }
+
+    .key-btn.action-btn {
+      font-size: 0.95rem;
+      color: var(--pink-500);
+      background: rgba(255, 238, 245, 0.9);
+    }
+
+    .hint-text {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #9e5271;
+      opacity: 0.85;
+    }
+
+    /* ============== STAGE 2: CINEMATIC MOVIE INTRO OVERLAY ============== */
+    #movie-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 8500;
+      background: radial-gradient(circle at center, #3b0f22 0%, #1c0510 100%);
+      color: #ffe4ee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    #movie-intro.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .movie-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 4vw, 2.5rem);
+      font-style: italic;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+      position: absolute;
+      max-width: 700px;
+      padding: 0 20px;
+    }
+
+    .movie-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .movie-title-reveal {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .movie-title-reveal.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .movie-title-reveal h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3rem, 9vw, 6rem);
+      background: linear-gradient(120deg, #fff, #ffb3d1, #ffd7e8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(255, 130, 180, 0.45);
+    }
+
+    .movie-title-reveal p {
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: #ffc2da;
+      margin-top: 8px;
+    }
+
+    /* ============== MAIN WEBSITE CONTENT ============== */
+    #main-site {
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    #main-site.visible {
+      opacity: 1;
+    }
+
+    section {
+      padding: 90px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* HERO SECTION WITH FLOATING NAMES */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 70px;
+      position: relative;
+    }
+
+    .anniversary-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--pink-200);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pink-500);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 25px rgba(236, 72, 138, 0.12);
+    }
+
+    /* FLOATING NAMES ANIMATION */
+    .floating-names-wrap {
+      position: relative;
+      padding: 20px 10px;
+      animation: floatNames 4.8s ease-in-out infinite;
+    }
+
+    @keyframes floatNames {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(-18px) rotate(0.8deg); }
+    }
+
+    .couple-names {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3.6rem, 11vw, 7.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #d62872 0%, #ff6fa8 45%, #c2185b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 12px 24px rgba(236, 72, 138, 0.25));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .name-part {
+      display: inline-block;
+      animation: gentleBob 3.6s ease-in-out infinite;
+    }
+    .name-part.right {
+      animation-delay: 0.7s;
+    }
+    .amp-heart {
+      display: inline-block;
+      font-size: 0.72em;
+      -webkit-text-fill-color: initial;
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.14); }
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 3vw, 1.85rem);
+      font-style: italic;
+      color: var(--rose-deep);
+      max-width: 680px;
+      margin: 18px auto 34px;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+      color: #fff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(236, 72, 138, 0.35);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 35px rgba(236, 72, 138, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--rose-deep);
+      border: 1.5px solid var(--pink-300);
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fff;
+      transform: translateY(-3px);
+    }
+
+    .scroll-cue {
+      margin-top: 48px;
+      font-size: 0.85rem;
+      color: var(--pink-500);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: bounceCue 2s infinite;
+    }
+
+    @keyframes bounceCue {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
+
+    /* ============== SECTION HEADERS & SCROLL REVEAL ============== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--pink-500);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      color: var(--rose-deep);
+      font-weight: 700;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(42px) scale(0.98);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ============== LOVE STATS GRID ============== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 55px rgba(236, 72, 138, 0.24);
+    }
+
+    .stat-card {
+      text-align: center;
+    }
+
+    .stat-emoji {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.7rem;
+      font-weight: 700;
+      color: var(--pink-500);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      margin-top: 6px;
+    }
+
+    /* ============== CINEMATIC STORY CHAPTERS ============== */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .chapter-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chapter-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pink-500);
+      margin-bottom: 10px;
+    }
+
+    .chapter-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+    }
+
+    .chapter-card p {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #692843;
+    }
+
+    /* ============== LOVE LETTER CARD ============== */
+    .letter-box {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 44px 34px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 233, 243, 0.72));
+    }
+
+    .letter-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.3rem;
+      color: var(--pink-500);
+      margin-bottom: 16px;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      line-height: 1.75;
+      color: var(--rose-deep);
+      margin-bottom: 26px;
+    }
+
+    .hug-counter {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--pink-500);
+    }
+
+    /* ============== MINI GAME SECTION ============== */
+    .game-container {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 20px;
+      border: 1.5px solid var(--pink-200);
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+
+    .game-arena {
+      position: relative;
+      height: 390px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 240, 246, 0.85) 0%, rgba(255, 214, 232, 0.72) 100%);
+      border: 2px solid var(--pink-300);
+      box-shadow: inset 0 0 40px rgba(255, 160, 200, 0.25), var(--shadow-soft);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 244, 249, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 5;
+      transition: opacity 0.35s ease;
+    }
+
+    .game-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .game-target {
+      position: absolute;
+      font-size: 2.3rem;
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 6px 10px rgba(236, 72, 138, 0.25));
+      transition: transform 0.1s ease;
+      z-index: 2;
+      padding: 6px;
+    }
+
+    .game-target:active {
+      transform: scale(1.35);
+    }
+
+    .pop-score {
+      position: absolute;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--pink-500);
+      pointer-events: none;
+      animation: floatUpPop 0.75s ease forwards;
+      z-index: 4;
+    }
+
+    @keyframes floatUpPop {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-42px) scale(1.25); }
+    }
+
+    /* REWARDS SECTION */
+    .rewards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .reward-card {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1.5px dashed var(--pink-300);
+      border-radius: 22px;
+      padding: 20px 16px;
+      opacity: 0.58;
+      filter: grayscale(0.4);
+      transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reward-card.unlocked {
+      opacity: 1;
+      filter: none;
+      background: linear-gradient(145deg, #ffffff, #ffe8f2);
+      border: 2px solid var(--pink-400);
+      box-shadow: 0 14px 30px rgba(236, 72, 138, 0.2);
+      transform: translateY(-4px);
+    }
+
+    .reward-icon {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .reward-card h4 {
+      color: var(--rose-deep);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .reward-card p {
+      font-size: 0.85rem;
+      color: #7c3553;
+    }
+
+    .reward-status {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--pink-100);
+      color: var(--pink-500);
+    }
+
+    .reward-card.unlocked .reward-status {
+      background: var(--pink-500);
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 20px 70px;
+      color: #8a3a5b;
+      font-weight: 600;
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (max-width: 520px) {
+      .passcode-card { padding: 22px 18px; }
+      .letter-box { padding: 32px 20px; }
+      .game-arena { height: 340px; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- CINEMA LETTERBOX BARS -->
+  <div class="letterbox-bar letterbox-top"></div>
+  <div class="letterbox-bar letterbox-bottom"></div>
+
+  <!-- FALLING HEARTS & BUTTERFLIES -->
+  <div id="particles-layer"></div>
+
+  <!-- FLOATING MUSIC TOGGLE -->
+  <button class="music-pill muted" id="music-toggle" title="Toggle Anniversary Music">
+    <div class="music-bars"><span></span><span></span><span></span></div>
+    <span id="music-label">Music: Off</span>
+  </button>
+
+  <!-- STAGE 1: CINEMATIC PASSCODE SCREEN -->
+  <div id="lock-screen">
+    <div class="cinema-prelude">
+      <div class="cinema-tag">🎬 A Romantic Premiere • 05.12</div>
+      <h1 class="cinema-headline">Chotu &amp; Sathi</h1>
+      <p class="cinema-sub">Our First Anniversary Movie • Enter the Secret Date</p>
+    </div>
+
+    <div class="passcode-card" id="passcode-card">
+      <div class="lock-prompt">🔒 Enter Passcode to Unlock Our Story</div>
+
+      <div class="dots-row" id="dots-row">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="voice-toast" id="voice-toast">
+        💖 Happy 1st Anniversary Chotu &amp; Sathi!
+      </div>
+
+      <div class="keypad">
+        <button class="key-btn" data-key="1">1</button>
+        <button class="key-btn" data-key="2">2</button>
+        <button class="key-btn" data-key="3">3</button>
+        <button class="key-btn" data-key="4">4</button>
+        <button class="key-btn" data-key="5">5</button>
+        <button class="key-btn" data-key="6">6</button>
+        <button class="key-btn" data-key="7">7</button>
+        <button class="key-btn" data-key="8">8</button>
+        <button class="key-btn" data-key="9">9</button>
+        <button class="key-btn action-btn" data-action="clear">Clear</button>
+        <button class="key-btn" data-key="0">0</button>
+        <button class="key-btn action-btn" data-action="back">⌫</button>
+      </div>
+
+      <p class="hint-text" id="hint-text">✨ Tip: Tap the numbers or type on your keyboard</p>
+    </div>
+  </div>
+
+  <!-- STAGE 2: MOVIE-LIKE CINEMATIC INTRO SEQUENCE -->
+  <div id="movie-intro">
+    <div class="movie-line" id="mline-1">365 days ago, two hearts chose each other... ✨</div>
+    <div class="movie-line" id="mline-2">Through every smile, butterfly, and gentle moment... 🦋💖</div>
+    <div class="movie-title-reveal" id="mtitle">
+      <h1>Chotu &amp; Sathi</h1>
+      <p>Celebrating One Magical Year • 05.12</p>
+    </div>
+  </div>
+
+  <!-- STAGE 3: MAIN INTERACTIVE WEBSITE -->
+  <main id="main-site">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="anniversary-badge">🌸 1st Happy Anniversary • 05 December 🌸</div>
+
+      <div class="floating-names-wrap">
+        <h1 class="couple-names">
+          <span class="name-part">Chotu</span>
+          <span class="amp-heart">💖</span>
+          <span class="name-part right">Sathi</span>
+        </h1>
+      </div>
+
+      <p class="hero-subtitle">
+        “One year of endless laughter, warm hugs, soft butterflies, and a love story that feels like my favorite movie.”
+      </p>
+
+      <div class="hero-actions">
+        <a href="#story" class="btn-primary sound-click">✨ Explore Our Year</a>
+        <a href="#minigame" class="btn-secondary sound-click">🎮 Play Love Mini-Game</a>
+      </div>
+
+      <div class="scroll-cue">↓ Scroll Smoothly Down ↓</div>
+    </section>
+
+    <!-- MILESTONE COUNTERS -->
+    <section id="milestones">
+      <div class="section-header reveal">
+        <span class="section-tag">💫 Our First Year in Numbers</span>
+        <h2 class="section-title">Every Second With You Counts</h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="glass-card stat-card reveal">
+          <span class="stat-emoji">🥂</span>
+          <div class="stat-num">1</div>
+          <div class="stat-label">Magical Year Together</div>
+        </div>
+        <div class="glass-card stat-card reveal">
+          <span class="stat-emoji">📅</span>
+          <div class="stat-num">365</div>
+          <div class="stat-label">Days of Pure Love</div>
+        </div>
+        <div class="glass-card stat-card reveal">
+          <span class="stat-emoji">🦋</span>
+          <div class="stat-num">8,760</div>
+          <div class="stat-label">Hours of Butterflies</div>
+        </div>
+        <div class="glass-card stat-card reveal">
+          <span class="stat-emoji">💞</span>
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Smiles Still To Come</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY TIMELINE -->
+    <section id="story">
+      <div class="section-header reveal">
+        <span class="section-tag">🎞️ Cinematic Story Reel</span>
+        <h2 class="section-title">Chapters of Chotu &amp; Sathi</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="glass-card chapter-card reveal">
+          <div class="chapter-num">Chapter I • 05.12</div>
+          <h3>The Beginning 🌸</h3>
+          <p>The unforgettable date that started it all. A simple moment turned into the most beautiful journey of our lives.</p>
+        </div>
+
+        <div class="glass-card chapter-card reveal">
+          <div class="chapter-num">Chapter II • Butterflies</div>
+          <h3>Little Moments 🦋</h3>
+          <p>Late-night talks, silly jokes, cute glances, and the kind of comfort that makes even ordinary days glow pink.</p>
+        </div>
+
+        <div class="glass-card chapter-card reveal">
+          <div class="chapter-num">Chapter III • Always</div>
+          <h3>One Year &amp; Forever 💖</h3>
+          <p>365 days stronger, happier, and closer. Here’s to a lifetime of holding hands through every upcoming chapter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANNIVERSARY LETTER -->
+    <section id="letter">
+      <div class="glass-card letter-box reveal">
+        <div class="letter-script">Dear Chotu &amp; Sathi,</div>
+        <p class="letter-body">
+          Happy 1st Anniversary! May your days always be filled with soft pink skies, gentle laughter, fluttering butterflies, and love that grows deeper with every passing year. Thank you for making <strong>05.12</strong> a forever treasure. 💕
+        </p>
+        <button class="btn-primary" id="hug-btn">🤗 Send a Love Burst</button>
+        <div class="hug-counter" id="hug-counter">Love Bursts Sent: 0 💖</div>
+      </div>
+    </section>
+
+    <!-- MINI GAME WITH NICE REWARDS -->
+    <section id="minigame">
+      <div class="section-header reveal">
+        <span class="section-tag">🎮 Anniversary Arcade</span>
+        <h2 class="section-title">Catch the Hearts &amp; Butterflies</h2>
+      </div>
+
+      <div class="game-container reveal">
+        <div class="game-hud">
+          <span>💖 Score: <strong id="game-score">0</strong></span>
+          <span>⏱️ Time: <strong id="game-time">25</strong>s</span>
+          <span>🏆 Best: <strong id="game-best">0</strong></span>
+        </div>
+
+        <div class="game-arena" id="game-arena">
+          <div class="game-overlay" id="game-overlay">
+            <h3 style="font-family:'Cormorant Garamond', serif; font-size:2rem; color:var(--rose-deep); margin-bottom:8px;">
+              Ready to Win Sweet Rewards? 🎁
+            </h3>
+            <p style="font-size:0.95rem; color:#7a3350; max-width:440px; margin-bottom:18px;">
+              Tap floating <strong>💖 Hearts (+1)</strong>, <strong>🦋 Butterflies (+2)</strong>, and <strong>🌟 Golden Stars (+3)</strong> in 25 seconds to unlock special Anniversary Coupons!
+            </p>
+            <button class="btn-primary" id="start-game-btn">✨ Start Mini-Game</button>
+          </div>
+        </div>
+
+        <!-- NICE REWARDS -->
+        <div class="rewards-grid">
+          <div class="reward-card" id="reward-1">
+            <span class="reward-icon">🍦</span>
+            <h4>Sweet Dessert Date</h4>
+            <p>Unlock at <strong>6+ points</strong> • Valid for ice cream, pastries, or sweet treats together!</p>
+            <span class="reward-status">🔒 Locked (6 pts)</span>
+          </div>
+
+          <div class="reward-card" id="reward-2">
+            <span class="reward-icon">🎬</span>
+            <h4>Cozy Movie Night</h4>
+            <p>Unlock at <strong>12+ points</strong> • Unlimited cuddles, favorite snacks &amp; zero interruptions!</p>
+            <span class="reward-status">🔒 Locked (12 pts)</span>
+          </div>
+
+          <div class="reward-card" id="reward-3">
+            <span class="reward-icon">👑</span>
+            <h4>Grand Wish Pass</h4>
+            <p>Unlock at <strong>20+ points</strong> • One special anniversary wish granted + 1,000 hugs!</p>
+            <span class="reward-status">🔒 Locked (20 pts)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p style="font-size:1.1rem;">Made with 💖 &amp; 🦋 for <strong>Chotu &amp; Sathi</strong> • Happy 1st Anniversary (05.12)</p>
+      <div style="margin-top:16px;">
+        <button class="btn-secondary" id="replay-intro-btn">🎬 Replay Movie Intro</button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /* ==========================================================
+       1. WEB AUDIO API: CLICK SOUNDS + CALM ANNIVERSARY MUSIC
+       ========================================================== */
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+    let noteIndex = 0;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Satisfying soft glass/marimba click sound
+    function playClickSound() {
+      initAudio();
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(780, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.065);
+
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.08);
+    }
+
+    // Soft pop sound for mini-game catches
+    function playCatchSound(points = 1) {
+      initAudio();
+      const now = audioCtx.currentTime;
+      const baseFreq = points === 3 ? 980 : points === 2 ? 784 : 620;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.12);
+
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }
+
+    // Magical ascending unlock chord
+    function playUnlockChime() {
+      initAudio();
+      const notes = [523.25, 659.25, 783.99, 987.77, 1046.50]; // Cmaj9 shimmer
+      notes.forEach((freq, idx) => {
+        const now = audioCtx.currentTime + idx * 0.09;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.15);
+      });
+    }
+
+    // Cute & calm romantic music-box melody loop (Cmaj7 - Am7 - Fmaj7 - G6)
+    const melodySeq = [
+      523.25, 659.25, 783.99, 987.77, 783.99, 659.25, // Cmaj7
+      440.00, 523.25, 659.25, 783.99, 659.25, 523.25, // Am7
+      349.23, 440.00, 523.25, 659.25, 523.25, 440.00, // Fmaj7
+      392.00, 493.88, 587.33, 659.25, 587.33, 493.88  // G6
+    ];
+
+    function playMusicBoxNote(freq) {
+      if (!audioCtx || !musicPlaying) return;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const subOsc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      subOsc.type = 'sine';
+      subOsc.frequency.setValueAtTime(freq * 0.5, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
+
+      osc.connect(gain);
+      subOsc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      subOsc.start(now);
+      osc.stop(now + 1.5);
+      subOsc.stop(now + 1.5);
+    }
+
+    function startBackgroundMusic() {
+      initAudio();
+      if (musicPlaying) return;
+      musicPlaying = true;
+      updateMusicUI();
+
+      playMusicBoxNote(melodySeq[noteIndex % melodySeq.length]);
+      noteIndex++;
+
+      musicTimer = setInterval(() => {
+        playMusicBoxNote(melodySeq[noteIndex % melodySeq.length]);
+        noteIndex++;
+      }, 620);
+    }
+
+    function stopBackgroundMusic() {
+      musicPlaying = false;
+      clearInterval(musicTimer);
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      const btn = document.getElementById('music-toggle');
+      const label = document.getElementById('music-label');
+      if (musicPlaying) {
+        btn.classList.remove('muted');
+        label.textContent = 'Music: On 💖';
+      } else {
+        btn.classList.add('muted');
+        label.textContent = 'Music: Off';
+      }
+    }
+
+    document.getElementById('music-toggle').addEventListener('click', () => {
+      playClickSound();
+      if (musicPlaying) stopBackgroundMusic();
+      else startBackgroundMusic();
+    });
+
+    /* ==========================================================
+       2. PASSCODE SYSTEM ("0512") + VOICE WISH ON WRONG PASSCODE
+       ========================================================== */
+    const CORRECT_CODE = '0512';
+    let enteredCode = '';
+    let wrongAttempts = 0;
+
+    const dots = document.querySelectorAll('#dots-row .dot');
+    const passcodeCard = document.getElementById('passcode-card');
+    const voiceToast = document.getElementById('voice-toast');
+    const hintText = document.getElementById('hint-text');
+
+    const anniversaryWishes = [
+      "Happy 1st Anniversary, Chotu and Sathi! Wishing you endless love and joy!",
+      "Oops, wrong code! Still wishing Chotu and Sathi a very Happy 1st Anniversary!",
+      "Not quite! May Chotu and Sathi celebrate forever together. Happy 1st Anniversary!",
+      "Every wrong guess is a sweet reminder: Happy First Anniversary Chotu and Sathi!"
+    ];
+
+    function speakAnniversaryWish(index) {
+      const text = anniversaryWishes[index % anniversaryWishes.length];
+      voiceToast.textContent = "🎙️ " + text;
+      voiceToast.classList.add('show');
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 0.94;
+        utter.pitch = 1.12;
+        utter.volume = 0.95;
+
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v =>
+          /female|samantha|victoria|karen|zira|google uk english female|aria/i.test(v.name)
+        ) || voices.find(v => v.lang.startsWith('en'));
+        if (preferred) utter.voice = preferred;
+
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    // Preload speech voices
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+    }
+
+    function updateDots() {
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('filled', i < enteredCode.length);
+      });
+    }
+
+    function handleKeyInput(val) {
+      if (enteredCode.length >= 4) return;
+      playClickSound();
+      enteredCode += val;
+      updateDots();
+
+      if (enteredCode.length === 4) {
+        setTimeout(verifyPasscode, 180);
+      }
+    }
+
+    function verifyPasscode() {
+      if (enteredCode === CORRECT_CODE) {
+        unlockWebsite();
+      } else {
+        wrongAttempts++;
+        passcodeCard.classList.remove('shake');
+        void passcodeCard.offsetWidth; // trigger reflow
+        passcodeCard.classList.add('shake');
+
+        speakAnniversaryWish(wrongAttempts - 1);
+
+        if (wrongAttempts >= 2) {
+          hintText.textContent = "💡 Hint: Think of the special date... 0 5 1 2 💕";
+        }
+
+        enteredCode = '';
+        updateDots();
+      }
+    }
+
+    document.querySelectorAll('.key-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        const action = btn.dataset.action;
+
+        if (key !== undefined) {
+          handleKeyInput(key);
+        } else if (action === 'clear') {
+          playClickSound();
+          enteredCode = '';
+          updateDots();
+        } else if (action === 'back') {
+          playClickSound();
+          enteredCode = enteredCode.slice(0, -1);
+          updateDots();
+        }
+      });
+    });
+
+    // Keyboard support for passcode
+    window.addEventListener('keydown', (e) => {
+      if (document.body.classList.contains('locked')) {
+        if (/^[0-9]$/.test(e.key)) {
+          handleKeyInput(e.key);
+        } else if (e.key === 'Backspace') {
+          playClickSound();
+          enteredCode = enteredCode.slice(0, -1);
+          updateDots();
+        } else if (e.key === 'Escape') {
+          playClickSound();
+          enteredCode = '';
+          updateDots();
+        }
+      }
+    });
+
+    /* ==========================================================
+       3. UNLOCK & CINEMATIC MOVIE INTRO SEQUENCE
+       ========================================================== */
+    function unlockWebsite() {
+      playUnlockChime();
+      startBackgroundMusic();
+
+      const lockScreen = document.getElementById('lock-screen');
+      lockScreen.classList.add('hidden');
+
+      runCinematicMovieIntro();
+    }
+
+    function runCinematicMovieIntro() {
+      const movieIntro = document.getElementById('movie-intro');
+      const l1 = document.getElementById('mline-1');
+      const l2 = document.getElementById('mline-2');
+      const title = document.getElementById('mtitle');
+      const mainSite = document.getElementById('main-site');
+
+      document.body.classList.remove('cinema-open');
+      movieIntro.classList.add('active');
+      l1.classList.remove('show');
+      l2.classList.remove('show');
+      title.classList.remove('show');
+
+      setTimeout(() => l1.classList.add('show'), 350);
+      setTimeout(() => l1.classList.remove('show'), 2300);
+
+      setTimeout(() => l2.classList.add('show'), 2600);
+      setTimeout(() => l2.classList.remove('show'), 4500);
+
+      setTimeout(() => {
+        title.classList.add('show');
+        burstParticles(16);
+      }, 4800);
+
+      setTimeout(() => {
+        movieIntro.classList.remove('active');
+        document.body.classList.remove('locked');
+        document.body.classList.add('cinema-open');
+        mainSite.classList.add('visible');
+        triggerVisibleReveals();
+      }, 7200);
+    }
+
+    document.getElementById('replay-intro-btn').addEventListener('click', () => {
+      playClickSound();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.body.classList.add('locked');
+      runCinematicMovieIntro();
+    });
+
+    // Attach click sound to general UI buttons
+    document.querySelectorAll('.sound-click').forEach(el => {
+      el.addEventListener('click', playClickSound);
+    });
+
+    /* ==========================================================
+       4. FALLING HEARTS, BUTTERFLIES & EMOJI PARTICLES
+       ========================================================== */
+    const particlesLayer = document.getElementById('particles-layer');
+    const particleSymbols = ['💖', '🦋', '💕', '🌸', '💗', '🦋', '✨', '💓'];
+
+    function spawnFallingParticle(isBurst = false) {
+      const el = document.createElement('div');
+      el.className = 'falling-item';
+
+      const sym = particleSymbols[Math.floor(Math.random() * particleSymbols.length)];
+      const inner = document.createElement('span');
+      inner.className = 'falling-inner';
+      inner.style.animationDuration = (1.6 + Math.random() * 1.8) + 's';
+
+      if (sym === '🦋') {
+        const wing = document.createElement('span');
+        wing.className = 'butterfly-wing';
+        wing.textContent = sym;
+        inner.appendChild(wing);
+      } else {
+        inner.textContent = sym;
+      }
+
+      el.appendChild(inner);
+      el.style.left = (Math.random() * 96) + 'vw';
+      el.style.fontSize = (16 + Math.random() * 18) + 'px';
+      const duration = isBurst ? (3.5 + Math.random() * 2.5) : (5.5 + Math.random() * 5);
+      el.style.animationDuration = duration + 's';
+
+      particlesLayer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000 + 200);
+    }
+
+    function burstParticles(count = 14) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => spawnFallingParticle(true), i * 85);
+      }
+    }
+
+    setInterval(() => spawnFallingParticle(false), 520);
+
+    /* ==========================================================
+       5. SMOOTH SCROLL REVEAL ANIMATION
+       ========================================================== */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    function triggerVisibleReveals() {
+      revealEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.9) {
+          el.classList.add('in-view');
+        }
+      });
+    }
+
+    /* ==========================================================
+       6. VIRTUAL LOVE BURST BUTTON
+       ========================================================== */
+    let hugCount = 0;
+    document.getElementById('hug-btn').addEventListener('click', () => {
+      playCatchSound(3);
+      hugCount++;
+      document.getElementById('hug-counter').textContent =
+        `Love Bursts Sent: ${hugCount} 💖🦋`;
+      burstParticles(15);
+    });
+
+    /* ==========================================================
+       7. MINI GAME: CATCH HEARTS & BUTTERFLIES + NICE REWARDS
+       ========================================================== */
+    const gameArena = document.getElementById('game-arena');
+    const gameOverlay = document.getElementById('game-overlay');
+    const startGameBtn = document.getElementById('start-game-btn');
+    const scoreEl = document.getElementById('game-score');
+    const timeEl = document.getElementById('game-time');
+    const bestEl = document.getElementById('game-best');
+
+    let score = 0;
+    let bestScore = 0;
+    let timeLeft = 25;
+    let gameActive = false;
+    let spawnLoop = null;
+    let countdownLoop = null;
+
+    const targetsList = [
+      { icon: '💖', pts: 1 },
+      { icon: '💕', pts: 1 },
+      { icon: '🦋', pts: 2 },
+      { icon: '🌸', pts: 1 },
+      { icon: '🌟', pts: 3 }
+    ];
+
+    function checkRewards(currentScore) {
+      const rewards = [
+        { id: 'reward-1', req: 6, label: '🎉 Unlocked!' },
+        { id: 'reward-2', req: 12, label: '🎉 Unlocked!' },
+        { id: 'reward-3', req: 20, label: '👑 Grand Prize Unlocked!' }
+      ];
+
+      rewards.forEach(r => {
+        const card = document.getElementById(r.id);
+        if (currentScore >= r.req && !card.classList.contains('unlocked')) {
+          card.classList.add('unlocked');
+          card.querySelector('.reward-status').textContent = r.label;
+          playUnlockChime();
+          burstParticles(10);
+        }
+      });
+    }
+
+    function spawnGameTarget() {
+      if (!gameActive) return;
+
+      const item = targetsList[Math.floor(Math.random() * targetsList.length)];
+      const el = document.createElement('div');
+      el.className = 'game-target';
+      el.textContent = item.icon;
+
+      const maxW = gameArena.clientWidth - 55;
+      const startX = Math.max(10, Math.random() * maxW);
+      let posY = -40;
+      const speed = 1.8 + Math.random() * 2.1;
+
+      el.style.left = startX + 'px';
+      el.style.top = posY + 'px';
+      gameArena.appendChild(el);
+
+      let caught = false;
+      const onCatch = (e) => {
+        e.stopPropagation();
+        if (!gameActive || caught) return;
+        caught = true;
+        playCatchSound(item.pts);
+
+        score += item.pts;
+        scoreEl.textContent = score;
+        if (score > bestScore) {
+          bestScore = score;
+          bestEl.textContent = bestScore;
+        }
+        checkRewards(score);
+
+        // Floating +pts popup
+        const pop = document.createElement('div');
+        pop.className = 'pop-score';
+        pop.textContent = `+${item.pts} ${item.icon}`;
+        pop.style.left = el.style.left;
+        pop.style.top = el.style.top;
+        gameArena.appendChild(pop);
+        setTimeout(() => pop.remove(), 750);
+
+        el.remove();
+      };
+
+      el.addEventListener('pointerdown', onCatch);
+
+      function fallFrame() {
+        if (caught || !gameActive) {
+          el.remove();
+          return;
+        }
+        posY += speed;
+        el.style.top = posY + 'px';
+
+        if (posY > gameArena.clientHeight + 20) {
+          el.remove();
+        } else {
+          requestAnimationFrame(fallFrame);
+        }
+      }
+      requestAnimationFrame(fallFrame);
+    }
+
+    function startGame() {
+      playClickSound();
+      score = 0;
+      timeLeft = 25;
+      gameActive = true;
+      scoreEl.textContent = score;
+      timeEl.textContent = timeLeft;
+
+      // Clean old targets
+      gameArena.querySelectorAll('.game-target, .pop-score').forEach(n => n.remove());
+      gameOverlay.classList.add('hidden');
+
+      spawnLoop = setInterval(spawnGameTarget, 520);
+      countdownLoop = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function endGame() {
+      gameActive = false;
+      clearInterval(spawnLoop);
+      clearInterval(countdownLoop);
+      playUnlockChime();
+      burstParticles(18);
+
+      gameOverlay.querySelector('h3').textContent = `Time's Up! Score: ${score} 💖`;
+      gameOverlay.querySelector('p').innerHTML =
+        score >= 20
+          ? `Incredible! You unlocked <strong>ALL 3 Anniversary Rewards</strong> for Chotu &amp; Sathi! 👑🎉`
+          : score >= 6
+          ? `Awesome job! Check your unlocked coupons below — play again to unlock them all! 🦋`
+          : `So close! Tap faster on hearts 💖 and butterflies 🦋 to unlock sweet rewards!`;
+      startGameBtn.textContent = '🔄 Play Again';
+      gameOverlay.classList.remove('hidden');
+    }
+
+    startGameBtn.addEventListener('click', startGame);
+  </script>
+</body>
+</html>
